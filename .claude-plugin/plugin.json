@@ -1,0 +1,6 @@
+{
+  "name": "alter",
+  "description": "Drive Alter, the multi-profile browser, from Claude Code: each window keeps its own logins, cookies, fingerprint and proxy.",
+  "version": "0.1.0",
+  "skills": ["./skills/alter-browser"]
+}

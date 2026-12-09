@@ -1,0 +1,5 @@
+interface:
+  display_name: "Alter Browser"
+  short_description: "用已登录的浏览器窗口操作网站"
+  brand_color: "#3C6CF6"
+  default_prompt: "Use $alter-browser to complete a browser task."

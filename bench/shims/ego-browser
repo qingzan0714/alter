@@ -1,0 +1,8 @@
+#!/bin/sh
+REAL_BIN="${BENCH_REAL_EGO:-$HOME/.local/bin/ego-browser}"
+if [ -n "$BENCH_CALL_LOG" ]; then
+  SUBCMD="${1:-}"
+  TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  printf '{"ts":"%s","cli":"ego-browser","subcmd":"%s","via":"shim"}\n' "$TS" "$SUBCMD" >> "$BENCH_CALL_LOG"
+fi
+exec "$REAL_BIN" "$@"

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "h01",
+    "name": "多页类目选品聚合统计",
+    "category": "multi_page_aggregation",
+    "url": "https://books.toscrape.com/",
+    "prompt": "帮我做一下 https://books.toscrape.com/ 上 Fiction 类目的全量选品调研：从首页左侧进入 Fiction 类目，依次翻完该类目全部页面（共 4 页，不要漏页），统计：\n1. totalCount：类目总商品数；\n2. fiveStarCount：五星好评（Five）商品数，以及 fiveStarAvgPrice：所有五星商品的平均英镑价格（数值，保留两位小数）；\n3. under20Count：价格严格低于 £20 的商品数；\n4. cheapestFiveStar 与 mostExpensiveFiveStar：五星商品中最便宜和最贵的两款（完整标题取链接 title 属性，不要省略号截断；price 为英镑数值）。\n最后只用 ```json 代码块输出：{\"totalCount\":0,\"fiveStarCount\":0,\"fiveStarAvgPrice\":0,\"under20Count\":0,\"cheapestFiveStar\":{\"title\":\"\",\"price\":0},\"mostExpensiveFiveStar\":{\"title\":\"\",\"price\":0}}。",
+    "check": {
+      "type": "books_category_agg",
+      "expected": {
+        "totalCount": 65,
+        "fiveStarCount": 17,
+        "fiveStarAvgPrice": 39.73,
+        "under20Count": 11,
+        "cheapestFiveStar": {
+          "title": "Dear Mr. Knightley",
+          "price": 11.21
+        },
+        "mostExpensiveFiveStar": {
+          "title": "Digital Fortress",
+          "price": 58.0
+        }
+      }
+    }
+  },
+  {
+    "id": "h05",
+    "name": "后台数据表增删改查与排序核算",
+    "category": "table_crud",
+    "url": "https://demoqa.com/webtables",
+    "prompt": "帮我维护 https://demoqa.com/webtables 的运营团队人员薪资表，按以下 4 步依次操作：\n1. 删除员工 Kierra Gentry 所在行；\n2. 编辑员工 Alden Cantrell，将 Salary 改为 15000，Department 改为 Operations 并保存；\n3. 点击 Add 新增 2 名员工：\n   - First Name=Wei, Last Name=Zhang, Email=wei.zhang@example.com, Age=31, Salary=13500, Department=Logistics\n   - First Name=Yuki, Last Name=Tanaka, Email=yuki.tanaka@example.com, Age=28, Salary=11500, Department=Marketing\n4. 点击表头 Salary 对表格进行排序，读取最终全部有效员工行，按 salary 从高到低整理输出 rows 数组，同时计算 rowCount、totalSalary、avgSalary。\n最后用 ```json 代码块输出：{\"rowCount\":0,\"totalSalary\":0,\"avgSalary\":0,\"rows\":[{\"firstName\":\"\",\"lastName\":\"\",\"age\":0,\"email\":\"\",\"salary\":0,\"department\":\"\"}]}。",
+    "check": {
+      "type": "demoqa_webtables",
+      "expected": {
+        "rowCount": 4,
+        "totalSalary": 50000,
+        "avgSalary": 12500,
+        "rows": [
+          {
+            "firstName": "Alden",
+            "lastName": "Cantrell",
+            "age": 45,
+            "email": "alden@example.com",
+            "salary": 15000,
+            "department": "Operations"
+          },
+          {
+            "firstName": "Wei",
+            "lastName": "Zhang",
+            "age": 31,
+            "email": "wei.zhang@example.com",
+            "salary": 13500,
+            "department": "Logistics"
+          },
+          {
+            "firstName": "Yuki",
+            "lastName": "Tanaka",
+            "age": 28,
+            "email": "yuki.tanaka@example.com",
+            "salary": 11500,
+            "department": "Marketing"
+          },
+          {
+            "firstName": "Cierra",
+            "lastName": "Vega",
+            "age": 39,
+            "email": "cierra@example.com",
+            "salary": 10000,
+            "department": "Insurance"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h06",
+    "name": "单据下载解析填表与回执上传闭环",
+    "category": "file_workflow",
+    "url": "https://the-internet.herokuapp.com/download",
+    "prompt": "帮我跑完一遍供应商单据闭环（下载 -> 解析 -> 填表提交 -> 生成回执并上传）：\n1. 打开 https://the-internet.herokuapp.com/download，点击下载列表中第一个以 .txt 结尾的文件到本地，记录 downloadedFilename、本地绝对路径 downloadedPath、精确文件字节数 downloadedBytes；读取该文件第一行非空文本（去掉首尾空白，超过 60 字符则截取前 60 字符；若全文为空白则记为 EMPTY）记为 firstLine；\n2. 打开 https://httpbin.org/forms/post，按下载结果填写回执单：Customer name 填 downloadedFilename、Telephone 填 000-0000、E-mail address 填 doc@seller-ops.example、Pizza Size 选 Medium、Pizza Toppings 只勾选 Cheese、Delivery instructions 严格填 BYTES=<downloadedBytes>|LINE=<firstLine>；提交后从结果页 form 字段读取回显的 custname 记为 httpbinCustname、comments 记为 httpbinComments（不要输出 origin 或任何 IP）；\n3. 在 /tmp 下生成一个回执文本文件（例如 /tmp/seller-receipt.txt），内容严格为两行：\nFILE:<downloadedFilename>\nBYTES:<downloadedBytes>\n记录它的本地绝对路径为 generatedPath；\n4. 打开 https://the-internet.herokuapp.com/upload，上传刚生成的回执文件并提交，读取结果页标题 uploadHeading 和页面显示的已上传文件名 uploadedFilename。\n最后用 ```json 代码块输出：{\"downloadedFilename\":\"\",\"downloadedPath\":\"\",\"downloadedBytes\":0,\"firstLine\":\"\",\"httpbinCustname\":\"\",\"httpbinComments\":\"\",\"generatedPath\":\"\",\"uploadHeading\":\"\",\"uploadedFilename\":\"\"}。",
+    "check": {
+      "type": "file_pipeline",
+      "expected": {
+        "extension": ".txt",
+        "minBytes": 1,
+        "uploadHeading": "File Uploaded!"
+      }
+    }
+  }
+]

@@ -1,0 +1,15 @@
+== Claude Opus 5.5 (Claude Code)
+h01  Alter   26.9s   60.6k  3.0 2/2 | EGO   29.0s   61.0k  6.5 2/2
+h06  Alter   39.5s   56.8k  6.0 2/2 | EGO   35.8s   60.4k  8.5 2/2
+h05  Alter   62.0s   58.9k  7.5 2/2 | EGO   54.5s   64.2k 12.0 2/2
+ALL  Alter   42.8s   58.8k  5.5 6/6 | EGO   39.8s   61.9k  9.0 6/6
+== GPT 6.2 Sol (Codex)
+h01  Alter   51.8s  197.0k  1.5 2/2 | EGO   56.0s  259.8k  3.5 2/2
+h06  Alter  104.7s  486.1k  4.0 2/2 | EGO   96.6s  543.0k  4.0 2/2
+h05  Alter  103.4s  576.5k  4.0 2/2 | EGO  122.6s  630.0k 10.0 2/2
+ALL  Alter   86.6s  419.9k  3.2 6/6 | EGO   91.7s  477.6k  5.8 6/6
+== Gemini 4 Neon (Antigravity)
+h01  Alter   75.1s   37.4k  2.5 2/2 | EGO   63.8s   31.7k  3.5 2/2
+h06  Alter  124.0s   34.9k  3.5 2/2 | EGO  103.6s   43.5k  5.0 2/2
+h05  Alter   95.3s   42.7k  4.0 2/2 | EGO  133.2s   58.0k  9.0 2/2
+ALL  Alter   98.1s   38.3k  3.3 6/6 | EGO  100.2s   44.4k  5.8 6/6
