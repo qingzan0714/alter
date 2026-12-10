@@ -4,7 +4,7 @@
 
 **A multi-account browser your AI agents can use.**
 
-[Download for macOS](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg) · Windows coming soon · [Docs](docs/) · [简体中文](README.zh-CN.md)
+[Download for macOS](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg) · [Download for Windows](https://github.com/qingzan0714/alter/releases/latest/download/Alter-x64-setup.exe) · [Docs](docs/) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -22,9 +22,10 @@ Click to play (68 s, narration in Chinese).
 
 ### 1. Download the app
 
-[Download Alter (Apple silicon, macOS 12 or later)](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg)
+- macOS: [Download Alter (Apple silicon, macOS 12 or later)](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg)
+- Windows: [Download Alter (64-bit)](https://github.com/qingzan0714/alter/releases/latest/download/Alter-x64-setup.exe)
 
-The app is not notarized by Apple, so macOS blocks it the first time. Click "Open Anyway" once; see [docs/install.md](docs/install.md#first-launch). There is no Intel or Windows build yet.
+Neither build is signed with a paid certificate, so the system stops it once on first launch. It is not malware: on a Mac click "Open Anyway" in Privacy & Security; on Windows, if "Windows protected your PC" appears, click "More info" → "Run anyway". See [docs/install.md](docs/install.md#first-launch). There is no Intel Mac build yet.
 
 Open it once. Alter installs the `alter` command and adds the `alter-browser` skill to the agents on your computer.
 

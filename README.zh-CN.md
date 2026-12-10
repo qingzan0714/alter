@@ -4,7 +4,7 @@
 
 **多账号浏览器，AI Agent 可以直接用。**
 
-[下载 macOS 版](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg) · Windows 即将推出 · [文档](docs/) · [English](README.md)
+[下载 macOS 版](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg) · [下载 Windows 版](https://github.com/qingzan0714/alter/releases/latest/download/Alter-x64-setup.exe) · [文档](docs/) · [English](README.md)
 
 </div>
 
@@ -22,9 +22,10 @@ Claude Code、Codex、Cursor、Antigravity 这些 Agent 装上 `alter-browser` �
 
 ### 1. 下载 App
 
-[下载 Alter（Apple 芯片，macOS 12 及以上）](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg)
+- macOS：[下载 Alter（Apple 芯片，macOS 12 及以上）](https://github.com/qingzan0714/alter/releases/latest/download/Alter-arm64.dmg)
+- Windows：[下载 Alter（64 位）](https://github.com/qingzan0714/alter/releases/latest/download/Alter-x64-setup.exe)
 
-安装包没有经过苹果公证，第一次打开会被系统拦下，点一次「仍要打开」就好，步骤见 [docs/install.md](docs/install.md#第一次打开)。Intel Mac 和 Windows 版还没有。
+两个安装包都没有付费签名，第一次打开会被系统拦一下，这不是病毒，放行一次就好：Mac 到「隐私与安全性」点「仍要打开」；Windows 出现「Windows 已保护你的电脑」时点「更多信息」→「仍要运行」。步骤见 [docs/install.md](docs/install.md#第一次打开)。Intel Mac 版还没有。
 
 打开一次，Alter 会装好 `alter` 命令，并把 `alter-browser` 技能放进电脑上已有的 Agent。
 
